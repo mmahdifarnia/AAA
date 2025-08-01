@@ -1,0 +1,98 @@
+# AAA Microservice
+
+A gRPC-based Authentication, Authorization, and Accounting (AAA) microservice built with Go.
+
+## Overview
+
+This microservice provides user management and authentication functionality including:
+
+- User CRUD operations (Create, Read, Update, Delete)
+- User sign-in and sign-up
+- JWT token management with refresh token support
+- User profile management with avatar and address support
+
+## Features
+
+### User Management
+
+- **GetUser**: Retrieve user information by ID
+- **CreateUser**: Create a new user account
+- **UpdateUser**: Update existing user information
+- **DeleteUser**: Remove a user account
+
+### Authentication
+
+- **SignIn**: Authenticate user with email and password
+- **SignUp**: Register a new user account
+- **RefreshToken**: Refresh JWT access tokens
+
+### User Profile Support
+
+- Avatar file management
+- Address information (country, city, street, postal code)
+- Birth date tracking
+- Cooldown period management
+
+## Technology Stack
+
+- **Language**: Go 1.24.3
+- **Communication**: gRPC with Protocol Buffers
+- **Database**: MongoDB
+- **Authentication**: JWT tokens
+- **File Storage**: MinIO integration
+- **Password Security**: bcrypt hashing
+
+## Dependencies
+
+- `github.com/golang-jwt/jwt/v5` - JWT token handling
+- `go.mongodb.org/mongo-driver` - MongoDB driver
+- `golang.org/x/crypto` - Cryptographic functions
+- `google.golang.org/grpc` - gRPC framework
+- Custom modules:
+  - `github.com/visakm/grpc` - Shared gRPC definitions
+  - `github.com/visakm/mongodb` - MongoDB query layer
+  - `github.com/visakm/minio` - MinIO integration
+
+## Protocol Buffer Schema
+
+The service uses Protocol Buffers for message serialization. Key message types include:
+
+- `UserPB` - User profile information
+- `JwtTokenPB` - JWT token pair (access + refresh)
+- `FilePB` - File metadata for avatars
+- `AddressPB` - User address information
+
+## Getting Started
+
+1. Install dependencies:
+
+   ```bash
+   go mod download
+   ```
+
+2. Set up environment variables (see `.env` file)
+
+3. Run the service:
+   ```bash
+   go run main.go
+   ```
+
+## Configuration
+
+The service uses environment-based configuration managed by `envconfig`. Key configuration areas include:
+
+- Database connection settings
+- JWT signing keys and expiration times
+- MinIO storage configuration
+- gRPC server settings
+
+## API Documentation
+
+The gRPC service definition can be found in `grpc/protobuf/aaa_pb/aaa.proto`. This defines all available RPC methods and message structures.
+
+## Security Features
+
+- Password hashing using bcrypt
+- JWT-based authentication with refresh tokens
+- User cooldown periods for rate limiting
+- Secure file upload handling

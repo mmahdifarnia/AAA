@@ -1,0 +1,52 @@
+# Air configuration file
+# https://github.com/cosmtrek/air
+
+root = "."
+tmp_dir = "air"
+
+[build]
+# Just plain old shell command. You could use `make` as well.
+cmd = "go build -o ./air/main ."
+# Binary file yields from `cmd`.
+bin = "air/main"
+# Customize binary.
+full_bin = "./air/main"
+# Watch these filename extensions.
+include_ext = ["go", "tpl", "airl", "html", "yml", "yaml"]
+# Ignore these directories or files
+exclude_dir = ["air", "vendor", "node_modules", ".git"]
+# Watch these directories if you specified.
+include_dir = []
+# Watch these files.
+include_file = []
+# Exclude files.
+exclude_file = []
+# Exclude specific regular expressions.
+exclude_regex = ["_test\\.go"]
+# Exclude unchanged files.
+exclude_unchanged = true
+# Follow symlink for directories
+follow_symlink = true
+# This log file places in your air_dir.
+log = "air.log"
+# Poll files for changes instead of using fsnotify.
+poll = true
+# Poll interval (defaults to 500ms)
+poll_interval = 500 # ms
+# It's not necessary to trigger build each time file changes if it's too frequent.
+delay = 1000 # ms
+
+[log]
+# Show log time
+time = true
+
+[color]
+# Customize each part's color.
+main = "magenta"
+watcher = "cyan"
+build = "yellow"
+runner = "green"
+
+[misc]
+# Delete air directory on exit
+clean_on_exit = true 

@@ -1,19 +1,22 @@
 package rpc
 
 import (
+	"fmt"
 	"log"
 
 	"github.com/visakm/aaa/config"
 	"github.com/visakm/aaa/services"
 	"github.com/visakm/grpc/protobuf/aaa_pb"
 	"github.com/visakm/minio"
+	"github.com/visakm/redis"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 
 type AAAMicroServer struct {
 	aaa_pb.UnimplementedAAAMicroServer
-	UserService *services.UserService
-	JwtService  *services.JwtService
+	UserService          *services.UserService
+	JwtService           *services.JwtService
+	ResetPasswordService *services.ResetPasswordService
 }
 
 func NewAAMicroServer(client *mongo.Client) *AAAMicroServer {
@@ -30,8 +33,35 @@ func NewAAMicroServer(client *mongo.Client) *AAAMicroServer {
 		log.Fatalf("Failed to create file service: %v", err)
 	}
 
+	emailService, err := services.NewEmailService()
+	if err != nil {
+		log.Fatalf("Failed to create email service: %v", err)
+	}
+
+	redisClient, err := redis.NewRedisClient(
+		fmt.Sprintf("%s:%d",
+			config.APP_CONFIG.REDIS_HOST,
+			config.APP_CONFIG.REDIS_PORT,
+		),
+		config.APP_CONFIG.REDIS_DB,
+	)
+
+	if err != nil {
+		log.Fatalf("Failed to create redis client: %v", err)
+	}
+
+	resetPasswordService := services.NewResetPasswordService(
+		userService,
+		passwordService,
+		emailService,
+		redisClient,
+	)
+
+	jwtService := services.NewJwtService(userService)
+
 	return &AAAMicroServer{
-		UserService: userService,
-		JwtService:  services.NewJwtService(userService),
+		UserService:          userService,
+		JwtService:           jwtService,
+		ResetPasswordService: resetPasswordService,
 	}
 }

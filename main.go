@@ -3,11 +3,11 @@ package main
 import (
 	"net"
 
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/aaa/grpc/rpc"
-	"github.com/visakm/grpc/protobuf/aaa_pb"
-	grpcServer "github.com/visakm/grpc/server"
-	mongoClient "github.com/visakm/mongodb"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/grpc/rpc"
+	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
+	grpcServer "gitlab.testiny.ir/mirror-map/backend/grpc/server"
+	mongoClient "gitlab.testiny.ir/mirror-map/backend/mongodb"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )

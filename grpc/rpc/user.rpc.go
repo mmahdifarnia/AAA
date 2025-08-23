@@ -3,8 +3,8 @@ package rpc
 import (
 	"context"
 
-	"github.com/visakm/aaa/models"
-	"github.com/visakm/grpc/protobuf/aaa_pb"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
+	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 

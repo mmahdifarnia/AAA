@@ -9,7 +9,7 @@ import (
 
 type Config struct {
 	APP_ENV                   string `envconfig:"APP_ENV" default:"development"`
-	APP_NAME                  string `envconfig:"APP_NAME" default:"aaa"`
+	APP_NAME                  string `envconfig:"APP_NAME" default:"aaa_ms"`
 	GRPC_AAA_SERVER_ADDR      string `envconfig:"GRPC_AAA_SERVER_ADDR" default:"localhost:50051"`
 	GRPC_TLS                  bool   `envconfig:"GRPC_TLS" default:"false"`
 	MINIO_USER_PROFILE_BUCKET string `envconfig:"MINIO_USER_PROFILE_BUCKET" default:"user-profile"`

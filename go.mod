@@ -1,16 +1,6 @@
-module github.com/visakm/aaa
+module gitlab.testiny.ir/mirror-map/backend/aaa_ms
 
 go 1.24.5
-
-replace github.com/visakm/mongodb => ../mongodb
-
-replace github.com/visakm/minio => ../minio
-
-replace github.com/visakm/grpc => ../grpc
-
-replace github.com/visakm/rabbitmq => ../rabbitmq
-
-replace github.com/visakm/redis => ../redis
 
 require (
 	github.com/golang-jwt/jwt/v5 v5.2.3
@@ -18,11 +8,11 @@ require (
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/rabbitmq/amqp091-go v1.10.0
 	github.com/redis/go-redis/v9 v9.12.0
-	github.com/visakm/grpc v0.0.0-00010101000000-000000000000
-	github.com/visakm/minio v0.0.0-00010101000000-000000000000
-	github.com/visakm/mongodb v0.0.0-00010101000000-000000000000
-	github.com/visakm/rabbitmq v0.0.0-00010101000000-000000000000
-	github.com/visakm/redis v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/grpc v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/minio v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/mongodb v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/rabbitmq v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/redis v0.0.0-00010101000000-000000000000
 	go.mongodb.org/mongo-driver v1.17.4
 	golang.org/x/crypto v0.40.0
 	golang.org/x/oauth2 v0.28.0

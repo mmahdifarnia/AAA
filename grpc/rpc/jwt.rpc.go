@@ -2,10 +2,9 @@ package rpc
 
 import (
 	"context"
-	"fmt"
 
-	"github.com/visakm/aaa/models"
-	"github.com/visakm/grpc/protobuf/aaa_pb"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
+	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
 )
 
 func (s *AAAMicroServer) SignIn(ctx context.Context, in *aaa_pb.SignInInputPB) (*aaa_pb.SignInOutputPB, error) {
@@ -17,7 +16,6 @@ func (s *AAAMicroServer) SignIn(ctx context.Context, in *aaa_pb.SignInInputPB) (
 		return nil, err
 	}
 
-	fmt.Println(*signInOutput)
 	var addressPB *aaa_pb.AddressPB
 	if signInOutput.User.Address != nil {
 		addressPB = &aaa_pb.AddressPB{

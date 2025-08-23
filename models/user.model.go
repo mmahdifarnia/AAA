@@ -3,7 +3,7 @@ package models
 import (
 	"time"
 
-	"github.com/visakm/minio"
+	"gitlab.testiny.ir/mirror-map/backend/minio"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 

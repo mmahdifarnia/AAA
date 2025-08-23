@@ -6,8 +6,8 @@ import (
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/aaa/models"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -170,8 +170,6 @@ func (s *JwtService) SignIn(ctx context.Context, in *models.SignInInput) (*model
 	if err != nil {
 		return nil, err
 	}
-
-	fmt.Println(user)
 
 	token, err := s.GenerateToken(ctx, user)
 	if err != nil {

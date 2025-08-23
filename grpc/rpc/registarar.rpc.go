@@ -4,11 +4,11 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/aaa/services"
-	"github.com/visakm/grpc/protobuf/aaa_pb"
-	"github.com/visakm/minio"
-	"github.com/visakm/redis"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/services"
+	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
+	"gitlab.testiny.ir/mirror-map/backend/minio"
+	"gitlab.testiny.ir/mirror-map/backend/redis"
 	"go.mongodb.org/mongo-driver/mongo"
 )
 

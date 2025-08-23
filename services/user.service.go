@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/aaa/models"
-	"github.com/visakm/minio"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
+	"gitlab.testiny.ir/mirror-map/backend/minio"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -89,14 +89,26 @@ func (s *UserService) UpdateUser(ctx context.Context, input *models.UpdateUserIn
 	userBS := &models.UserBS{}
 	filter := bson.M{"_id": input.ID}
 	update := bson.M{
-		"$set": bson.M{
-			"username":   input.Username,
-			"first_name": input.FirstName,
-			"last_name":  input.LastName,
-			"email":      input.Email,
-			"password":   input.Password,
-			"updated_at": time.Now(),
-		},
+		"$set": func() bson.M {
+			bsonM := bson.M{}
+			if input.Username != "" {
+				bsonM["username"] = input.Username
+			}
+			if input.FirstName != "" {
+				bsonM["first_name"] = input.FirstName
+			}
+			if input.LastName != "" {
+				bsonM["last_name"] = input.LastName
+			}
+			if input.Password != "" {
+				bsonM["password"] = input.Password
+			}
+			if input.Email != "" {
+				bsonM["email"] = input.Email
+			}
+			bsonM["updated_at"] = time.Now()
+			return bsonM
+		}(),
 	}
 
 	_, err := s.Coll.UpdateOne(ctx, filter, update)

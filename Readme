@@ -49,9 +49,9 @@ This microservice provides user management and authentication functionality incl
 - `golang.org/x/crypto` - Cryptographic functions
 - `google.golang.org/grpc` - gRPC framework
 - Custom modules:
-  - `github.com/visakm/grpc` - Shared gRPC definitions
-  - `github.com/visakm/mongodb` - MongoDB query layer
-  - `github.com/visakm/minio` - MinIO integration
+  - `gitlab.testiny.ir/mirror-map/backend/grpc` - Shared gRPC definitions
+  - `gitlab.testiny.ir/mirror-map/backend/mongodb` - MongoDB query layer
+  - `gitlab.testiny.ir/mirror-map/backend/minio` - MinIO integration
 
 ## Protocol Buffer Schema
 

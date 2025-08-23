@@ -6,8 +6,8 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/aaa/models"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 )

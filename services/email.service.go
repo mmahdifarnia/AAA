@@ -5,8 +5,8 @@ import (
 	"fmt"
 
 	amqp "github.com/rabbitmq/amqp091-go"
-	"github.com/visakm/aaa/config"
-	"github.com/visakm/rabbitmq"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
+	"gitlab.testiny.ir/mirror-map/backend/rabbitmq"
 )
 
 type EmailService struct {

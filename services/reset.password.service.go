@@ -9,7 +9,7 @@ import (
 	"time"
 
 	"github.com/redis/go-redis/v9"
-	"github.com/visakm/aaa/models"
+	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 
@@ -51,7 +51,7 @@ func (s *ResetPasswordService) createResetToken(ctx context.Context, userID stri
 		return "", err
 	}
 
-	err = s.RedisClient.Set(ctx, token, userID, RESET_TOKEN_EXPIRATION_TIME).Err()
+	err = s.RedisClient.Set(ctx, fmt.Sprintf("reset_password:%s", token), userID, RESET_TOKEN_EXPIRATION_TIME).Err()
 	if err != nil {
 		return "", fmt.Errorf("failed to set reset token in redis: %w", err)
 	}
@@ -61,7 +61,10 @@ func (s *ResetPasswordService) createResetToken(ctx context.Context, userID stri
 
 func (s *ResetPasswordService) VerifyResetToken(ctx context.Context, token string) (string, error) {
 	// Find token in database
-	resetToken, err := s.RedisClient.Get(ctx, token).Result()
+	fmt.Println("token", token)
+
+	resetToken, err := s.RedisClient.Get(ctx, fmt.Sprintf("reset_password:%s", token)).Result()
+
 	if err != nil {
 		return "", errors.New("invalid token")
 	}
@@ -69,41 +72,42 @@ func (s *ResetPasswordService) VerifyResetToken(ctx context.Context, token strin
 	return resetToken, nil
 }
 
-func (s *ResetPasswordService) ResetPassword(ctx context.Context, in *models.ResetPasswordInput) (*models.UserBS, error) {
+func (s *ResetPasswordService) ResetPassword(ctx context.Context, in *models.ResetPasswordInput) (bool, error) {
 	userID, err := s.VerifyResetToken(ctx, in.Token)
+	fmt.Println(in.Token)
 	if err != nil {
-		return nil, err
+		return false, err
 	}
 
 	userObjectID, err := primitive.ObjectIDFromHex(userID)
 	if err != nil {
-		return nil, fmt.Errorf("failed to convert userID to ObjectID: %w", err)
+		return false, fmt.Errorf("failed to convert userID to ObjectID: %w", err)
 	}
 
 	user, err := s.UserService.GetUserByID(ctx, userObjectID)
 	if err != nil {
-		return nil, err
+		return false, err
 	}
 
 	if user == nil {
-		return nil, fmt.Errorf("user not found")
+		return false, fmt.Errorf("user not found")
 	}
 
 	hashedPassword, err := s.PasswordService.HashPassword(in.Password)
 	if err != nil {
-		return nil, fmt.Errorf("failed to hash password: %w", err)
+		return false, fmt.Errorf("failed to hash password: %w", err)
 	}
 
-	userBS, err := s.UserService.UpdateUser(ctx, &models.UpdateUserInput{
+	_, err = s.UserService.UpdateUser(ctx, &models.UpdateUserInput{
 		ID:       userObjectID,
 		Password: hashedPassword,
 	})
 
 	if err != nil {
-		return nil, err
+		return false, err
 	}
 
-	return userBS, nil
+	return true, nil
 }
 
 func (s *ResetPasswordService) ForgetPassword(ctx context.Context, in *models.ForgetPasswordInput) (bool, error) {

@@ -8,11 +8,11 @@ require (
 	github.com/kelseyhightower/envconfig v1.4.0
 	github.com/rabbitmq/amqp091-go v1.10.0
 	github.com/redis/go-redis/v9 v9.12.0
-	gitlab.testiny.ir/mirror-map/backend/grpc v0.0.0-00010101000000-000000000000
-	gitlab.testiny.ir/mirror-map/backend/minio v0.0.0-00010101000000-000000000000
-	gitlab.testiny.ir/mirror-map/backend/mongodb v0.0.0-00010101000000-000000000000
-	gitlab.testiny.ir/mirror-map/backend/rabbitmq v0.0.0-00010101000000-000000000000
-	gitlab.testiny.ir/mirror-map/backend/redis v0.0.0-00010101000000-000000000000
+	gitlab.testiny.ir/mirror-map/backend/grpc v1.0.0
+	gitlab.testiny.ir/mirror-map/backend/minio v1.0.0
+	gitlab.testiny.ir/mirror-map/backend/mongo v1.0.0
+	gitlab.testiny.ir/mirror-map/backend/rabbitmq v1.0.0
+	gitlab.testiny.ir/mirror-map/backend/redis v1.0.0
 	go.mongodb.org/mongo-driver v1.17.4
 	golang.org/x/crypto v0.40.0
 	golang.org/x/oauth2 v0.28.0

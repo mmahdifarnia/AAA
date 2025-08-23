@@ -7,7 +7,7 @@ import (
 	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/grpc/rpc"
 	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
 	grpcServer "gitlab.testiny.ir/mirror-map/backend/grpc/server"
-	mongoClient "gitlab.testiny.ir/mirror-map/backend/mongodb"
+	mongoClient "gitlab.testiny.ir/mirror-map/backend/mongo"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"
 )

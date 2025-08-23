@@ -50,7 +50,7 @@ This microservice provides user management and authentication functionality incl
 - `google.golang.org/grpc` - gRPC framework
 - Custom modules:
   - `gitlab.testiny.ir/mirror-map/backend/grpc` - Shared gRPC definitions
-  - `gitlab.testiny.ir/mirror-map/backend/mongodb` - MongoDB query layer
+  - `gitlab.testiny.ir/mirror-map/backend/mongo` - MongoDB query layer
   - `gitlab.testiny.ir/mirror-map/backend/minio` - MinIO integration
 
 ## Protocol Buffer Schema

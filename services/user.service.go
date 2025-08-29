@@ -7,7 +7,6 @@ import (
 
 	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
 	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/models"
-	"gitlab.testiny.ir/mirror-map/backend/minio"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 	"go.mongodb.org/mongo-driver/mongo"
@@ -16,12 +15,14 @@ import (
 
 type UserService struct {
 	Coll            *mongo.Collection
-	MinioService    *minio.MinioService
 	PasswordService *PasswordService
 }
 
-func NewUserService(db *mongo.Database, minioService *minio.MinioService, passwordService *PasswordService) *UserService {
-	coll := db.Collection(config.APP_CONFIG.MONGO_USER_COLL, options.Collection())
+func NewUserService(
+	db *mongo.Database,
+	passwordService *PasswordService,
+) *UserService {
+	coll := db.Collection(config.APP_CONFIG.MONGODB_USER_COLL, options.Collection())
 
 	// Create unique index on email field
 	indexModel := mongo.IndexModel{
@@ -41,7 +42,6 @@ func NewUserService(db *mongo.Database, minioService *minio.MinioService, passwo
 
 	return &UserService{
 		Coll:            coll,
-		MinioService:    minioService,
 		PasswordService: passwordService,
 	}
 }

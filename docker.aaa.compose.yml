@@ -1,0 +1,15 @@
+version: "3.8"
+
+services:
+  aaa:
+    container_name: aaa_ms
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "${GRPC_AAA_PORT}"
+    restart: unless-stopped
+
+networks:
+  mirror-map:
+    external: true

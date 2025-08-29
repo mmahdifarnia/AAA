@@ -1,0 +1,109 @@
+include:
+  - project: "mirror-map/operation/ops"
+    ref: main
+    file: ansible-ci/gitlab/build.gitlab-ci.yml
+  - project: "mirror-map/operation/ops"
+    ref: main
+    file: ansible-ci/gitlab/deploy.gitlab-ci.yml
+  - project: "mirror-map/operation/ops"
+    ref: main
+    file: ansible-ci/gitlab/release.gitlab-ci.yml
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event" && $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == 'stage'
+      when: always
+      variables:
+        ENVIRONMENT: stage
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == 'main'
+      when: always
+      variables:
+        ENVIRONMENT: production
+
+stages:
+  - config_files
+  - production
+
+trigger_ansible_pipeline:
+  stage: config_files
+  trigger:
+    project: $CI_PROJECT_ROOT_NAMESPACE/operation/ops
+    branch: main
+    strategy: depend
+  environment:
+    name: $ENVIRONMENT
+
+provide_ansible_files:
+  stage: config_files
+  tags:
+    - stage
+  needs:
+    - trigger_ansible_pipeline
+  before_script:
+    - apk add --update curl jq bash wget
+    - chmod +x artifacts.sh
+  script:
+    - bash artifacts.sh main ansible_config_files
+    - bash artifacts.sh main export_build_deploy
+  artifacts:
+    paths:
+      - hosts
+      - ansible.cfg
+      - build.playbook.yml
+      - deploy.playbook.yml
+      - EE.sh
+  environment:
+    name: $ENVIRONMENT
+
+build_production:
+  stage: production
+  variables:
+    ENV_BASE64: $PRODUCT_ENV
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == 'main'
+  before_script:
+    - cat $NETRC | base64 -d > .netrc
+    - !reference [.build, before_script]
+  tags:
+    - ansible_navigator
+  needs:
+    - provide_ansible_files
+  extends: .build
+  when: manual
+  allow_failure: false
+  environment:
+    name: production
+
+deploy_production:
+  stage: production
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == 'main'
+  tags:
+    - ansible_navigator
+  needs:
+    - build_production
+    - provide_ansible_files
+  extends: .deploy
+  when: on_success
+  variables:
+    PORT: 50052
+    DOCKER_COMPOSE_FILE: docker-compose.prod.yml
+    USER: mahdi
+    CONTAINER_NAME: aaa_ms
+    SSH_KEY_PASSPHRASE: $PRODUCT_SSH_KEY_PASSPHRASE
+    SSH_KEY_PATH: $PRODUCT_SSH_KEY_EE_PATH
+  environment:
+    name: production
+
+release_production:
+  stage: production
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "web" && $CI_COMMIT_REF_NAME == 'main'
+  extends: .release
+  when: manual
+  tags:
+    - docker
+  needs:
+    - deploy_production
+  variables:
+    VERSION_TAG: ""

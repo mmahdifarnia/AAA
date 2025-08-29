@@ -1,0 +1,14 @@
+services:
+  aaa:
+    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    container_name: ${CONTAINER_NAME}
+    restart: unless-stopped
+    expose:
+      - ${PORT}
+    environment:
+      PORT: ${PORT}
+
+networks:
+  default:
+    external: true
+    name: ${NETWORK_NAME}

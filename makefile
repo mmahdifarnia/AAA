@@ -1,4 +1,4 @@
-.PHONY:run dev  deps format  lint dev-tools 
+.PHONY:run dev  deps format  lint dev-tools cert build
 
 run:
 	go run .
@@ -18,3 +18,26 @@ format:
 
 lint:
 	golangci-lint run --fix
+
+cert:
+	@if [ ! -f .env ]; then \
+		echo "Creating .env file with default values..."; \
+		echo "CERT_PASSPHRASE=securepassphrase123" > .env; \
+		echo "CERT_SERVER_CN=localhost" >> .env; \
+		echo "CERT_CLIENT_CN=client.localhost" >> .env; \
+		echo "CERT_VALID_DAYS=365" >> .env; \
+		echo ".env file created. You can modify the values as needed."; \
+	fi
+	@if [ -f .env ]; then \
+		export CERT_PASSPHRASE=$$(grep '^CERT_PASSPHRASE=' .env | cut -d'=' -f2) && \
+		export CERT_SERVER_CN=$$(grep '^CERT_SERVER_CN=' .env | cut -d'=' -f2) && \
+		export CERT_CLIENT_CN=$$(grep '^CERT_CLIENT_CN=' .env | cut -d'=' -f2) && \
+		export CERT_VALID_DAYS=$$(grep '^CERT_VALID_DAYS=' .env | cut -d'=' -f2) && \
+		cd grpc/security/x509 && ./create.sh; \
+	else \
+		echo "Running with default environment variables..."; \
+		cd grpc/security/x509 && ./create.sh; \
+	fi
+
+build:
+	go build -o main .

@@ -7,7 +7,6 @@ import (
 	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/config"
 	"gitlab.testiny.ir/mirror-map/backend/aaa_ms/services"
 	"gitlab.testiny.ir/mirror-map/backend/grpc/protobuf/aaa_pb"
-	"gitlab.testiny.ir/mirror-map/backend/minio"
 	"gitlab.testiny.ir/mirror-map/backend/redis"
 	"go.mongodb.org/mongo-driver/mongo"
 )
@@ -20,18 +19,14 @@ type AAAMicroServer struct {
 }
 
 func NewAAMicroServer(client *mongo.Client) *AAAMicroServer {
-	db := client.Database(config.APP_CONFIG.MONGO_USER_DB)
-	minioService, err := minio.NewMinioService(config.APP_CONFIG.MINIO_USER_PROFILE_BUCKET)
+	db := client.Database(config.APP_CONFIG.MONGODB_USER_DB)
 
 	passwordService := services.NewPasswordService()
 	if err := passwordService.SetCost(config.APP_CONFIG.BCRYPT_COST); err != nil {
 		log.Printf("Warning: Invalid bcrypt cost %d, using default cost", config.APP_CONFIG.BCRYPT_COST)
 	}
 
-	userService := services.NewUserService(db, minioService, passwordService)
-	if err != nil {
-		log.Fatalf("Failed to create file service: %v", err)
-	}
+	userService := services.NewUserService(db, passwordService)
 
 	emailService, err := services.NewEmailService()
 	if err != nil {

@@ -18,14 +18,19 @@ func init() {
 
 func main() {
 
-	client := mongoClient.Connect()
+	client := mongoClient.Connect(config.APP_CONFIG.MONGODB_URI)
 
 	lisCh := make(chan net.Listener)
 	srvCh := make(chan *grpc.Server)
 
-	serverAddr := config.APP_CONFIG.GRPC_AAA_SERVER_ADDR
-
-	go grpcServer.Serve(serverAddr, lisCh, srvCh)
+	go grpcServer.Serve(
+		config.APP_CONFIG.GRPC_AAA_SERVER_ADDR,
+		config.APP_CONFIG.GRPC_TLS,
+		config.APP_CONFIG.GRPC_SERVER_CERT_FILE,
+		config.APP_CONFIG.GRPC_SERVER_KEY_FILE,
+		lisCh,
+		srvCh,
+	)
 
 	lis := <-lisCh
 	srv := <-srvCh

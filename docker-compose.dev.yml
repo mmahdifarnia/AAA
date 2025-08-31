@@ -1,8 +1,6 @@
-version: "3.8"
-
 services:
-  aaa:
-    container_name: aaa_ms
+  aaa_ms:
+    container_name: ${CONTAINER_NAME}
     build:
       context: .
       dockerfile: Dockerfile

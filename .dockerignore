@@ -1,0 +1,8 @@
+node_modules
+*compose*.yml
+.gitlab-ci.yml
+README.me
+ssh*.prod
+*eslint*
+converage/*
+.git

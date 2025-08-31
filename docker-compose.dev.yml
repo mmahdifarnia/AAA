@@ -9,5 +9,6 @@ services:
     restart: unless-stopped
 
 networks:
-  mirror-map:
+  default:
     external: true
+    name: ${NETWORK_NAME}
